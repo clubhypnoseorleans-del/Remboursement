@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demande de remboursement de frais — Club d'Hypnose d'Orléans</title>
+<style>
+  :root{
+    --nuit:#1b1035;
+    --violet:#5b3fa8;
+    --violet-clair:#8d6fe0;
+    --lavande:#efeafe;
+    --or:#d9a441;
+    --encre:#2a2140;
+    --blanc:#fdfcff;
+    --erreur:#c0392b;
+    --ok:#1e7d4f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:Georgia,'Times New Roman',serif;
+    background:linear-gradient(160deg,var(--nuit) 0%,#2d1b5e 55%,var(--violet) 100%);
+    min-height:100vh;
+    color:var(--encre);
+    padding:32px 16px 64px;
+  }
+  .spirale{
+    width:64px;height:64px;margin:0 auto 14px;display:block;
+    animation:tourne 14s linear infinite;
+  }
+  @media (prefers-reduced-motion: reduce){ .spirale{animation:none} }
+  @keyframes tourne{to{transform:rotate(360deg)}}
+  header{text-align:center;color:var(--blanc);margin-bottom:28px}
+  header h1{font-size:1.7rem;letter-spacing:.04em;font-weight:normal}
+  header h1 strong{color:var(--or)}
+  header p{font-family:Arial,Helvetica,sans-serif;font-size:.85rem;opacity:.85;margin-top:6px;letter-spacing:.12em;text-transform:uppercase}
+  .carte{
+    max-width:680px;margin:0 auto;background:var(--blanc);
+    border-radius:14px;box-shadow:0 18px 50px rgba(10,5,30,.45);
+    overflow:hidden;
+  }
+  .bandeau{height:6px;background:linear-gradient(90deg,var(--or),var(--violet-clair),var(--or))}
+  form{padding:30px 34px 36px}
+  fieldset{border:none;margin-bottom:26px}
+  legend{
+    font-family:Arial,Helvetica,sans-serif;font-weight:bold;font-size:.8rem;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--violet);
+    border-bottom:1px solid var(--lavande);width:100%;padding-bottom:8px;margin-bottom:16px;
+  }
+  .ligne{display:flex;gap:16px;flex-wrap:wrap}
+  .champ{flex:1 1 240px;margin-bottom:14px}
+  label{display:block;font-family:Arial,Helvetica,sans-serif;font-size:.82rem;margin-bottom:5px;color:var(--encre)}
+  label .req{color:var(--erreur)}
+  input,select{
+    width:100%;padding:10px 12px;font-size:.95rem;font-family:Arial,Helvetica,sans-serif;
+    border:1px solid #cfc6e8;border-radius:8px;background:#fbfaff;color:var(--encre);
+  }
+  input:focus{outline:3px solid var(--violet-clair);outline-offset:1px;border-color:var(--violet)}
+  .euro{position:relative}
+  .euro input{padding-right:30px}
+  .euro::after{content:"€";position:absolute;right:11px;top:34px;font-family:Arial;color:#8a7fb0;font-size:.9rem}
+  .aide{font-family:Arial,Helvetica,sans-serif;font-size:.75rem;color:#6f6695;margin-top:4px}
+  .calcul{
+    background:var(--lavande);border-radius:10px;padding:18px 20px;margin-top:6px;
+    font-family:Arial,Helvetica,sans-serif;font-size:.9rem;
+  }
+  .calcul div{display:flex;justify-content:space-between;padding:4px 0}
+  .calcul .total{border-top:2px solid var(--violet);margin-top:8px;padding-top:10px;font-weight:bold;font-size:1.05rem;color:var(--violet)}
+  .alerte{
+    display:none;font-family:Arial,Helvetica,sans-serif;font-size:.82rem;color:var(--erreur);
+    background:#fdecea;border:1px solid #f5c6c0;border-radius:8px;padding:10px 12px;margin-top:10px;
+  }
+  .alerte.visible{display:block}
+  button{
+    width:100%;padding:15px;border:none;border-radius:10px;cursor:pointer;
+    background:linear-gradient(135deg,var(--violet),var(--violet-clair));
+    color:#fff;font-size:1.05rem;font-family:Georgia,serif;letter-spacing:.05em;
+    box-shadow:0 6px 18px rgba(91,63,168,.4);transition:transform .15s ease;
+  }
+  button:hover{transform:translateY(-2px)}
+  button:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+  button:disabled{opacity:.6;cursor:wait;transform:none}
+  #confirmation{
+    display:none;padding:42px 34px;text-align:center;
+  }
+  #confirmation.visible{display:block}
+  #confirmation .icone{font-size:3rem;color:var(--ok)}
+  #confirmation h2{font-weight:normal;margin:12px 0 10px;color:var(--ok)}
+  #confirmation p{font-family:Arial,Helvetica,sans-serif;font-size:.92rem;line-height:1.6;color:var(--encre)}
+  #confirmation .tresorier{
+    margin-top:18px;background:#fff7e6;border:1px solid var(--or);border-radius:10px;
+    padding:14px 16px;font-weight:bold;color:#7a5a14;
+  }
+  footer{text-align:center;margin-top:26px;color:rgba(255,255,255,.65);font-family:Arial,Helvetica,sans-serif;font-size:.75rem}
+</style>
+</head>
+<body>
+
+<header>
+  <svg class="spirale" viewBox="0 0 100 100" aria-hidden="true">
+    <path d="M50 50 m0 -2 a2 2 0 0 1 2 2 a4 4 0 0 1 -4 4 a8 8 0 0 1 -8 -8 a12 12 0 0 1 12 -12 a16 16 0 0 1 16 16 a20 20 0 0 1 -20 20 a24 24 0 0 1 -24 -24 a28 28 0 0 1 28 -28 a32 32 0 0 1 32 32 a36 36 0 0 1 -36 36 a40 40 0 0 1 -40 -40"
+          fill="none" stroke="#d9a441" stroke-width="2.5" stroke-linecap="round"/>
+  </svg>
+  <h1>Club d'Hypnose d'Orléans — <strong>Remboursement de frais</strong></h1>
+  <p>Demande de remboursement adhérent</p>
+</header>
+
+<div class="carte">
+  <div class="bandeau"></div>
+
+  <form id="formulaire" action="https://formsubmit.co/club.hypnose.orleans@gmail.com" method="POST" enctype="multipart/form-data" target="cadre_envoi">
+    <!-- Réglages FormSubmit -->
+    <input type="hidden" name="_subject" value="Nouvelle demande de remboursement de frais">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="Total à rembourser" id="champ_total_cache" value="0,00 €">
+
+    <fieldset>
+      <legend>Vos coordonnées</legend>
+      <div class="ligne">
+        <div class="champ">
+          <label for="nom">Nom <span class="req">*</span></label>
+          <input type="text" id="nom" name="Nom" required autocomplete="family-name">
+        </div>
+        <div class="champ">
+          <label for="prenom">Prénom <span class="req">*</span></label>
+          <input type="text" id="prenom" name="Prénom" required autocomplete="given-name">
+        </div>
+      </div>
+      <div class="ligne">
+        <div class="champ">
+          <label for="email">Adresse e-mail <span class="req">*</span></label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+        </div>
+        <div class="champ">
+          <label for="tel">Numéro de téléphone <span class="req">*</span></label>
+          <input type="tel" id="tel" name="Téléphone" required autocomplete="tel" pattern="[0-9 +.\-]{10,}">
+        </div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>L'événement</legend>
+      <div class="ligne">
+        <div class="champ">
+          <label for="date_evt">Date de l'événement <span class="req">*</span></label>
+          <input type="date" id="date_evt" name="Date de l'événement" required>
+        </div>
+        <div class="champ">
+          <label for="nom_evt">Nom de l'événement <span class="req">*</span></label>
+          <input type="text" id="nom_evt" name="Nom de l'événement" required placeholder="Ex. : spectacle La Piraterie">
+        </div>
+      </div>
+      <div class="champ">
+        <label for="lieu_evt">Lieu de l'événement <span class="req">*</span></label>
+        <input type="text" id="lieu_evt" name="Lieu de l'événement" required>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Répartition des frais — plafond de 15 € (hors kilomètres)</legend>
+      <div class="ligne">
+        <div class="champ euro">
+          <label for="boisson">Boisson</label>
+          <input type="number" id="boisson" name="Boisson (€)" min="0" step="0.01" value="0">
+        </div>
+        <div class="champ euro">
+          <label for="repas">Repas</label>
+          <input type="number" id="repas" name="Repas (€)" min="0" step="0.01" value="0">
+        </div>
+      </div>
+      <div class="ligne">
+        <div class="champ euro">
+          <label for="peage">Frais de péage</label>
+          <input type="number" id="peage" name="Péage (€)" min="0" step="0.01" value="0">
+        </div>
+        <div class="champ euro">
+          <label for="parking">Frais de parking</label>
+          <input type="number" id="parking" name="Parking (€)" min="0" step="0.01" value="0">
+        </div>
+      </div>
+      <div class="alerte" id="alerte15">
+        Le total boisson + repas + péage + parking dépasse le plafond de 15 €. Merci d'ajuster la répartition avant de valider.
+      </div>
+
+      <div class="champ" style="margin-top:14px">
+        <label for="km">Indemnités kilométriques — nombre de kilomètres parcourus</label>
+        <input type="number" id="km" name="Kilomètres parcourus" min="0" step="1" value="0">
+        <p class="aide">Calcul automatique : 0,65 € par kilomètre.</p>
+      </div>
+
+      <div class="calcul" aria-live="polite">
+        <div><span>Frais (boisson, repas, péage, parking)</span><span id="aff_frais">0,00 €</span></div>
+        <div><span>Indemnités kilométriques (<span id="aff_km">0</span> km × 0,65 €)</span><span id="aff_ik">0,00 €</span></div>
+        <div class="total"><span>Total à rembourser</span><span id="aff_total">0,00 €</span></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Justificatif</legend>
+      <div class="champ">
+        <label for="justif">Joindre un justificatif (ticket, facture, photo…) <span class="req">*</span></label>
+        <input type="file" id="justif" name="attachment" accept=".pdf,.jpg,.jpeg,.png,.heic" required>
+        <p class="aide">Formats acceptés : PDF, JPG, PNG.</p>
+      </div>
+    </fieldset>
+
+    <button type="submit" id="bouton">Valider la demande</button>
+  </form>
+
+  <div id="confirmation" role="status">
+    <div class="icone">✓</div>
+    <h2>Demande validée</h2>
+    <p>Votre demande de remboursement a bien été envoyée au Club d'Hypnose d'Orléans.<br>
+       Un e-mail récapitulatif vient d'être adressé à <strong>club.hypnose.orleans@gmail.com</strong>.</p>
+    <div class="tresorier">
+      📣 Le trésorier est prévenu : un remboursement de <span id="conf_total">0,00 €</span> est à effectuer
+      au profit de <span id="conf_nom"></span>.
+    </div>
+  </div>
+</div>
+
+<footer>Club d'Hypnose d'Orléans — formulaire de remboursement des frais des adhérents</footer>
+
+<iframe name="cadre_envoi" style="display:none" title="envoi"></iframe>
+
+<script>
+  const PLAFOND = 15;
+  const TAUX_KM = 0.65;
+  const ids = ["boisson","repas","peage","parking","km"];
+  const fmt = n => n.toLocaleString("fr-FR",{minimumFractionDigits:2,maximumFractionDigits:2}) + " €";
+
+  function val(id){ const v = parseFloat(document.getElementById(id).value); return isNaN(v)||v<0 ? 0 : v; }
+
+  function calculer(){
+    const frais = val("boisson")+val("repas")+val("peage")+val("parking");
+    const km = val("km");
+    const ik = km * TAUX_KM;
+    const depasse = frais > PLAFOND;
+    document.getElementById("alerte15").classList.toggle("visible", depasse);
+    document.getElementById("aff_frais").textContent = fmt(frais);
+    document.getElementById("aff_km").textContent = km;
+    document.getElementById("aff_ik").textContent = fmt(ik);
+    const total = frais + ik;
+    document.getElementById("aff_total").textContent = fmt(total);
+    document.getElementById("champ_total_cache").value = fmt(total) + " (dont frais " + fmt(frais) + " + IK " + fmt(ik) + ")";
+    return {frais, total, depasse};
+  }
+
+  ids.forEach(id => document.getElementById(id).addEventListener("input", calculer));
+  calculer();
+
+  document.getElementById("formulaire").addEventListener("submit", function(e){
+    const {frais, total, depasse} = calculer();
+    if (depasse){
+      e.preventDefault();
+      document.getElementById("alerte15").scrollIntoView({behavior:"smooth", block:"center"});
+      return;
+    }
+    if (total <= 0){
+      e.preventDefault();
+      alert("Le montant à rembourser est de 0 €. Merci d'indiquer au moins un frais ou des kilomètres.");
+      return;
+    }
+    // L'envoi part dans l'iframe cachée ; on affiche la confirmation.
+    const bouton = document.getElementById("bouton");
+    bouton.disabled = true;
+    bouton.textContent = "Envoi en cours…";
+    setTimeout(() => {
+      document.getElementById("conf_total").textContent = fmt(total);
+      document.getElementById("conf_nom").textContent =
+        document.getElementById("prenom").value + " " + document.getElementById("nom").value;
+      document.getElementById("formulaire").style.display = "none";
+      document.getElementById("confirmation").classList.add("visible");
+      window.scrollTo({top:0, behavior:"smooth"});
+    }, 1800);
+  });
+</script>
+</body>
+</html>
